@@ -1,8 +1,8 @@
-import { getImageProps } from "next/image";
 import Link from "next/link";
 import { Photo } from "@/components/Photo";
 import { ProductCard } from "@/components/ProductCard";
 import { FadeIn, ImageReveal, MaskText } from "@/components/Reveal";
+import { HeroSlides } from "@/components/home/HeroSlides";
 import { ShopTheLook } from "@/components/home/ShopTheLook";
 import { getStore } from "@/lib/store";
 import type { Banner } from "@/lib/types";
@@ -14,27 +14,19 @@ const Arrow = () => (
 );
 
 function Hero({ banner }: { banner: Banner }) {
-  const common = { alt: "", fill: true, priority: true, quality: 85 } as const;
-  const optim = (src: string) => !src.startsWith("/") && !src.startsWith("https://images.unsplash.com/");
-  const desktop = getImageProps({ ...common, src: banner.image, sizes: "100vw", unoptimized: optim(banner.image) }).props;
-  const mobileSrc = banner.imageMobile || banner.image;
-  const mobile = getImageProps({ ...common, src: mobileSrc, sizes: "100vw", unoptimized: optim(mobileSrc) }).props;
+  const slides = [{ image: banner.image, imageMobile: banner.imageMobile }, ...(banner.slides ?? [])].filter((s) => s.image);
   let i = 0;
 
   return (
     <section className="relative h-[100svh] min-h-[560px] overflow-hidden bg-ink text-white" aria-label="Campaña">
       <div className="hero-img absolute inset-0">
-        <picture>
-          <source media="(min-width: 768px)" srcSet={desktop.srcSet} sizes="100vw" />
-          {/* eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text */}
-          <img {...mobile} fetchPriority="high" className="photo h-full w-full object-cover" />
-        </picture>
-        <div className="absolute inset-0 bg-ink/30" />
+        <HeroSlides slides={slides} />
+        <div className="pointer-events-none absolute inset-0 bg-ink/30" />
       </div>
 
       {/* El título se apoya en el borde inferior y cruza la foto de lado a lado;
           la etiqueta y el botón ocupan el hueco que deja la primera línea. */}
-      <div className="absolute inset-x-0 bottom-0 px-4 pb-6 md:px-8 md:pb-7">
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 px-4 pb-6 md:px-8 md:pb-7">
         <div className="relative">
           <h1 className="display text-[clamp(3rem,14vw,6rem)] md:text-[clamp(4.5rem,8.2vw,10rem)]">
             {banner.title.split("\n").map((line, li) => (
@@ -48,10 +40,10 @@ function Hero({ banner }: { banner: Banner }) {
               </span>
             ))}
           </h1>
-          <div className="hero-late mt-5 flex items-center justify-between gap-4 md:absolute md:right-0 md:top-[0.6vw] md:mt-0 md:flex-col md:items-end md:gap-5">
+          <div className="hero-late mt-5 flex items-center justify-between gap-4 md:absolute md:bottom-[0.9vw] md:right-0 md:mt-0 md:gap-6">
             {banner.subtitle && <p className="label">{banner.subtitle}</p>}
             {banner.cta && (
-              <Link href={banner.link || "/shop"} className="btn btn-light">
+              <Link href={banner.link || "/shop"} className="btn btn-light pointer-events-auto">
                 {banner.cta}
               </Link>
             )}

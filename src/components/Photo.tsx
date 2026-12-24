@@ -1,6 +1,7 @@
-import Image from "next/image";
+"use client";
 
-const optimizable = (src: string) => src.startsWith("/") || src.startsWith("https://images.unsplash.com/");
+import Image from "next/image";
+import { loaderFor } from "@/lib/img";
 
 /** Fotografía a sangre dentro de un contenedor `relative`. */
 export function Photo({
@@ -24,7 +25,7 @@ export function Photo({
       fill
       sizes={sizes}
       priority={priority}
-      unoptimized={!optimizable(src)}
+      {...loaderFor(src)}
       className={`photo object-cover ${className}`}
     />
   );

@@ -99,6 +99,10 @@ export function seed(): Db {
         link: "/shop",
         image: u("1576775068668-c147f14c36f7"),
         imageMobile: u("1732475530155-90158f3b5f79"),
+        slides: [
+          { image: u("1601003179864-a0fb245d2ce2"), imageMobile: u("1677538537484-324385aff147") },
+          { image: u("1625367637292-c13624f59e61"), imageMobile: u("1559697242-a465f2578a95") },
+        ],
         published: true,
         demo: true,
       },

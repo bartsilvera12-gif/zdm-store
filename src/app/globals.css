@@ -51,9 +51,9 @@ button:disabled {
   cursor: not-allowed;
 }
 
-/* Dirección monocromática de la fotografía */
+/* Fotografía desaturada: casi monocroma, con un toque de color */
 .mono .photo {
-  filter: grayscale(1) contrast(1.06);
+  filter: grayscale(0.62) contrast(1.05);
 }
 
 /* Tipografía */
@@ -253,4 +253,9 @@ html[data-intro="play"] .intro img {
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* El buscador ya marca el foco con su línea inferior: sin recuadro extra. */
+#site-search:focus-visible {
+  outline: none;
 }

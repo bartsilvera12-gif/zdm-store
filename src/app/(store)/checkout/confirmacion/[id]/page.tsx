@@ -73,7 +73,7 @@ export default async function Confirmation({ params }: { params: Promise<{ id: s
           Seguir comprando
         </Link>
       </div>
-      <p className="mt-6 text-[12px] text-mute">Guardá tu número de pedido: con él y tu teléfono podés consultar el estado desde Cuenta.</p>
+      <p className="mt-6 text-[12px] text-mute">Guardá tu número de pedido para cualquier consulta.</p>
     </div>
   );
 }

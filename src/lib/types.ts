@@ -98,6 +98,8 @@ export type Banner = {
   link: string;
   image: string;
   imageMobile: string;
+  /** Fotos adicionales que rotan en la portada (solo hero). */
+  slides?: { image: string; imageMobile: string }[];
   published: boolean;
   demo?: boolean;
 };

@@ -83,9 +83,6 @@ export function Header({ categories }: { categories: { slug: string; name: strin
                 <path d="M12 12l5 5" stroke="currentColor" strokeWidth="1.5" />
               </svg>
             </button>
-            <Link href="/account" className={`${item} hidden md:block`}>
-              Cuenta
-            </Link>
             <button type="button" onClick={() => setCartOpen(true)} className={`${item} -mr-1 min-w-[5rem] px-1 text-right tabular-nums`} aria-label={`Bolsa, ${count} productos`}>
               Bolsa ({ready ? count : 0})
             </button>
@@ -124,7 +121,7 @@ export function Header({ categories }: { categories: { slug: string; name: strin
                 <label htmlFor="site-search" className="sr-only">
                   Buscar prendas
                 </label>
-                <input id="site-search" ref={inputRef} type="search" placeholder="BUSCAR PRENDAS" autoComplete="off" className="display w-full bg-transparent py-3 text-4xl outline-none placeholder:text-line md:text-6xl" />
+                <input id="site-search" ref={inputRef} type="text" enterKeyHint="search" placeholder="BUSCAR PRENDAS" autoComplete="off" className="display w-full bg-transparent py-3 text-4xl outline-none placeholder:text-line md:text-6xl" />
                 <button type="submit" className="label py-4">
                   Buscar
                 </button>
@@ -175,9 +172,6 @@ export function Header({ categories }: { categories: { slug: string; name: strin
                   </ul>
                 )}
                 <div className="mt-auto flex gap-6 border-t border-line pt-5">
-                  <Link href="/account" onClick={() => setMenu(false)} className="label py-2">
-                    Cuenta
-                  </Link>
                   <Link href="/contact" onClick={() => setMenu(false)} className="label py-2">
                     Contacto
                   </Link>

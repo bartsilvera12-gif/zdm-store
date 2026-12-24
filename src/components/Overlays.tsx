@@ -1,9 +1,9 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
+import { Photo } from "./Photo";
 import { useStore } from "./StoreProvider";
 import { VariantPicker, findVariant, initialChoice, type Choice } from "./VariantPicker";
 import { formatPYG } from "@/lib/format";
@@ -50,9 +50,7 @@ export function CloseButton({ onClick, label = "Cerrar" }: { onClick: () => void
   );
 }
 
-const thumb = (src: string) => (
-  <Image src={src} alt="" fill sizes="96px" className="photo object-cover" unoptimized={!src.startsWith("/") && !src.includes("images.unsplash.com")} />
-);
+const thumb = (src: string) => <Photo src={src} alt="" sizes="96px" />;
 
 /* ───────────── Carrito ───────────── */
 export function CartDrawer() {

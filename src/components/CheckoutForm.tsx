@@ -1,9 +1,9 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import { Photo } from "./Photo";
 import { useStore } from "./StoreProvider";
 import { DEPARTAMENTOS, formatPYG } from "@/lib/format";
 import type { DeliveryMethod } from "@/lib/types";
@@ -183,7 +183,7 @@ export function CheckoutForm({ delivery, payment, hasCoupons }: { delivery: Deli
             <ul className="mt-5 divide-y divide-line">
               {items.map((i) => (
                 <li key={i.sku} className="flex gap-3 py-3">
-                  <div className="relative h-20 w-16 shrink-0 bg-white">{i.image && <Image src={i.image} alt="" fill sizes="64px" className="photo object-cover" />}</div>
+                  <div className="relative h-20 w-16 shrink-0 bg-white">{i.image && <Photo src={i.image} alt="" sizes="64px" />}</div>
                   <div className="min-w-0 flex-1 text-[13px]">
                     <p className="font-semibold uppercase tracking-wide">{i.name}</p>
                     <p className="mt-0.5 text-[12px] text-mute">
