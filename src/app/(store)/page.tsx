@@ -14,7 +14,7 @@ const Arrow = () => (
 );
 
 function Hero({ banner }: { banner: Banner }) {
-  const slides = [{ image: banner.image, imageMobile: banner.imageMobile }, ...(banner.slides ?? [])].filter((s) => s.image);
+  const slides = [{ image: banner.image, imageMobile: banner.imageMobile, position: banner.position }, ...(banner.slides ?? [])].filter((s) => s.image);
   let i = 0;
 
   return (

@@ -4,7 +4,8 @@ import { getImageProps } from "next/image";
 import { useEffect, useState } from "react";
 import { loaderFor } from "@/lib/img";
 
-export type Slide = { image: string; imageMobile: string };
+/** `position`: punto de la foto que se conserva al recortar (object-position). */
+export type Slide = { image: string; imageMobile: string; position?: string };
 
 const INTERVAL = 6000;
 
@@ -34,7 +35,7 @@ export function HeroSlides({ slides }: { slides: Slide[] }) {
           <picture key={i} className={`absolute inset-0 transition-opacity duration-[1400ms] ease-in-out ${i === active ? "opacity-100" : "opacity-0"}`}>
             <source media="(min-width: 768px)" srcSet={desktop.srcSet} sizes="100vw" />
             {/* eslint-disable-next-line jsx-a11y/alt-text */}
-            <img {...mobile} fetchPriority={first ? "high" : "low"} className="photo h-full w-full object-cover" />
+            <img {...mobile} style={{ ...mobile.style, objectPosition: s.position || "50% 25%" }} fetchPriority={first ? "high" : "low"} className="photo h-full w-full object-cover" />
           </picture>
         );
       })}
