@@ -36,7 +36,7 @@ function Hero({ banner }: { banner: Banner }) {
           la etiqueta y el botón ocupan el hueco que deja la primera línea. */}
       <div className="absolute inset-x-0 bottom-0 px-4 pb-6 md:px-8 md:pb-7">
         <div className="relative">
-          <h1 className="display text-[clamp(3.6rem,18.6vw,8.5rem)] md:text-[clamp(6rem,13vw,16rem)]">
+          <h1 className="display text-[clamp(3rem,14vw,6rem)] md:text-[clamp(4.5rem,8.2vw,10rem)]">
             {banner.title.split("\n").map((line, li) => (
               <span key={li} className="hero-line">
                 {line.split(" ").map((w, wi) => (
