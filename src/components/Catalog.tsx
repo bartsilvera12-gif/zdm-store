@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { CloseButton, Scrim, useOverlay } from "./Overlays";
 import { ProductCard } from "./ProductCard";
@@ -16,6 +16,68 @@ const SORTS = [
   { id: "price-asc", label: "Precio: menor a mayor" },
   { id: "price-desc", label: "Precio: mayor a menor" },
 ];
+
+/** Menú de orden propio (sin el desplegable nativo del navegador). */
+function SortMenu({ value, onChange }: { value: string; onChange: (v: string) => void }) {
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  const current = SORTS.find((s) => s.id === value) ?? SORTS[0];
+
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (e: PointerEvent) => !ref.current?.contains(e.target as Node) && setOpen(false);
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    document.addEventListener("pointerdown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("pointerdown", onDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
+  return (
+    <div ref={ref} className="relative">
+      <button type="button" onClick={() => setOpen((o) => !o)} aria-haspopup="listbox" aria-expanded={open} className="label flex h-12 items-center gap-2">
+        <span className="hidden text-mute sm:inline">Ordenar</span>
+        {current.label}
+        <svg width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden className={`transition-transform duration-300 ${open ? "rotate-180" : ""}`}>
+          <path d="M1 1l4 4 4-4" stroke="currentColor" strokeWidth="1.5" />
+        </svg>
+      </button>
+      <AnimatePresence>
+        {open && (
+          <motion.ul
+            role="listbox"
+            aria-label="Ordenar productos"
+            initial={{ opacity: 0, y: -6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -6 }}
+            transition={{ duration: 0.2, ease: "easeOut" }}
+            className="absolute right-0 top-full z-40 mt-1 w-64 overflow-hidden rounded-[var(--radius)] border border-line bg-white p-1.5"
+          >
+            {SORTS.map((s) => {
+              const on = s.id === current.id;
+              return (
+                <li key={s.id} role="option" aria-selected={on}>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      onChange(s.id);
+                      setOpen(false);
+                    }}
+                    className={`label flex min-h-[44px] w-full items-center justify-between rounded-md px-3 text-left transition-colors ${on ? "bg-ink text-white" : "hover:bg-bone"}`}
+                  >
+                    {s.label}
+                  </button>
+                </li>
+              );
+            })}
+          </motion.ul>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}
 
 export function Catalog({ products, categories, collections, sizes, colors }: Props) {
   const router = useRouter();
@@ -113,16 +175,7 @@ export function Catalog({ products, categories, collections, sizes, colors }: Pr
           </svg>
           Filtros{chips.length ? ` (${chips.length})` : ""}
         </button>
-        <label className="label flex items-center gap-2">
-          <span className="hidden text-mute sm:inline">Ordenar</span>
-          <select value={sort} onChange={(e) => set({ sort: e.target.value === "new" ? "" : e.target.value })} className="label h-12 bg-transparent pr-1 outline-none" aria-label="Ordenar productos">
-            {SORTS.map((s) => (
-              <option key={s.id} value={s.id}>
-                {s.label}
-              </option>
-            ))}
-          </select>
-        </label>
+        <SortMenu value={sort} onChange={(v) => set({ sort: v === "new" ? "" : v })} />
       </div>
 
       {chips.length > 0 && (
