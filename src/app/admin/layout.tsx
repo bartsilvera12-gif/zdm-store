@@ -9,7 +9,7 @@ export const dynamic = "force-dynamic";
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-screen bg-bone md:grid md:grid-cols-[250px_minmax(0,1fr)]">
-      <aside className="bg-ink text-white md:sticky md:top-0 md:h-screen md:overflow-y-auto">
+      <aside className="scroll-dark bg-ink text-white md:sticky md:top-0 md:h-screen md:overflow-y-auto">
         <div className="flex items-center justify-between px-5 py-4 md:block md:py-6">
           <Link href="/admin" aria-label="Panel ZDM" className="block w-14 md:w-20">
             <Logo tone="white" className="h-auto w-full" />

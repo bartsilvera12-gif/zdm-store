@@ -259,3 +259,26 @@ html[data-intro="play"] .intro img {
 #site-search:focus-visible {
   outline: none;
 }
+
+/* Barra de desplazamiento integrada al menú oscuro del panel */
+.scroll-dark {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
+}
+.scroll-dark::-webkit-scrollbar {
+  width: 8px;
+}
+.scroll-dark::-webkit-scrollbar-track {
+  background: transparent;
+}
+.scroll-dark::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+  border: 2px solid var(--color-ink);
+}
+.scroll-dark::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.4);
+}
+.scroll-dark::-webkit-scrollbar-button {
+  display: none;
+}
