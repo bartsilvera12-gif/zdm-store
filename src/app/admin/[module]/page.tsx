@@ -36,7 +36,10 @@ export default async function ModulePage({ params }: Props) {
               stockOf(p),
               yesNo(p.published),
               yesNo(p.featured),
-              <Link key="e" href={`/admin/productos/${p.id}`} className="underline underline-offset-4">
+              <Link key="e" href={`/admin/productos/${p.id}`} className="group inline-flex items-center gap-2 rounded-full border border-line px-3.5 py-2 text-[11px] font-semibold uppercase tracking-[0.1em] transition-colors hover:border-ink hover:bg-ink hover:text-white">
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden>
+                  <path d="M8.2 1.6l2.2 2.2M1.5 10.5l.6-2.8 6.5-6.5 2.2 2.2-6.5 6.5-2.8.6z" stroke="currentColor" strokeWidth="1.2" strokeLinejoin="round" />
+                </svg>
                 Editar
               </Link>,
             ])}

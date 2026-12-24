@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Photo } from "./Photo";
+import { Select } from "./Select";
 import { useStore } from "./StoreProvider";
 import { DEPARTAMENTOS, formatPYG } from "@/lib/format";
 import type { DeliveryMethod } from "@/lib/types";
@@ -144,18 +145,11 @@ export function CheckoutForm({ delivery, payment, hasCoupons }: { delivery: Deli
                 <Field label="Dirección" name="line" autoComplete="street-address" required error={fieldErr("line")} />
                 <div className="grid gap-4 sm:grid-cols-2">
                   <Field label="Ciudad" name="city" autoComplete="address-level2" required error={fieldErr("city")} />
-                  <label className="block">
+                  <div>
                     <span className="label mb-1.5 block">Departamento</span>
-                    <select name="department" className="field" defaultValue="" required aria-invalid={!!fieldErr("department")}>
-                      <option value="" disabled>
-                        Elegir
-                      </option>
-                      {DEPARTAMENTOS.map((d) => (
-                        <option key={d}>{d}</option>
-                      ))}
-                    </select>
+                    <Select name="department" label="Departamento" invalid={!!fieldErr("department")} options={DEPARTAMENTOS.map((d) => ({ value: d, label: d }))} />
                     {fieldErr("department") && <span className="mt-1.5 block text-[13px] font-semibold">{fieldErr("department")}</span>}
-                  </label>
+                  </div>
                 </div>
               </div>
             )}

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Card, Field, PageHead, SaveBar, Toggle } from "@/components/admin/ui";
+import { Select } from "@/components/Select";
 import { readDb } from "@/lib/db";
 
 export const metadata: Metadata = { title: "Editar producto" };
@@ -10,7 +11,6 @@ export default async function ProductEdit({ params }: { params: Promise<{ id: st
   const db = readDb();
   const p = db.products.find((x) => x.id === id);
   if (!p) notFound();
-  const select = "field";
   return (
     <>
       <PageHead title={p.name} hint="Ficha del producto: datos, fotografías y variantes con SKU y stock por color y talle." />
@@ -19,26 +19,14 @@ export default async function ProductEdit({ params }: { params: Promise<{ id: st
           <div className="grid gap-4 md:grid-cols-2">
             <Field label="Nombre" value={p.name} wide />
             <Field label="Precio en guaraníes" value={p.price} />
-            <label className="block">
+            <div>
               <span className="label mb-1.5 block text-mute">Categoría</span>
-              <select className={select} defaultValue={p.categoryId}>
-                {db.categories.map((c) => (
-                  <option key={c.id} value={c.id}>
-                    {c.name}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <label className="block md:col-span-2">
+              <Select label="Categoría" defaultValue={p.categoryId} options={db.categories.map((c) => ({ value: c.id, label: c.name }))} />
+            </div>
+            <div className="md:col-span-2">
               <span className="label mb-1.5 block text-mute">Colección</span>
-              <select className={select} defaultValue={p.collectionId}>
-                {db.collections.map((c) => (
-                  <option key={c.id} value={c.id}>
-                    {c.name}
-                  </option>
-                ))}
-              </select>
-            </label>
+              <Select label="Colección" defaultValue={p.collectionId} options={db.collections.map((c) => ({ value: c.id, label: c.name }))} />
+            </div>
             <Field label="Descripción" value={p.description} area wide />
             <Field label="Material y composición" value={p.material} area />
             <Field label="Cuidados" value={p.care} area />
